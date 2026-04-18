@@ -1,0 +1,29 @@
+import type { AppBindings } from "./types";
+import { OpenAPIHono } from "@hono/zod-openapi";
+import { requestId } from "hono/request-id";
+import notFound from "@/middlewares/not-found";
+import onError from "@/middlewares/on-error";
+import { pinoLogger } from "@/middlewares/pino-logger";
+
+export default function createApp() {
+  const app = new OpenAPIHono<AppBindings>();
+
+  app.use(requestId());
+  app.use(async (c, next) => {
+    const logger = pinoLogger().child({ requestId: c.var.requestId });
+    c.set("logger", logger);
+    const start = Date.now();
+    await next();
+    logger.info({
+      method: c.req.method,
+      url: c.req.url,
+      status: c.res.status,
+      responseTime: Date.now() - start,
+    });
+  });
+
+  app.notFound(notFound);
+  app.onError(onError);
+
+  return app;
+}

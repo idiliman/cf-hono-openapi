@@ -1,7 +1,7 @@
 import type { ErrorHandler } from "hono";
 import type { ContentfulStatusCode } from "hono/utils/http-status";
 
-import { INTERNAL_SERVER_ERROR, OK } from "@constants/http-status-codes";
+import { INTERNAL_SERVER_ERROR, OK } from "@/constants/http-status-codes";
 
 const onError: ErrorHandler = (err, c) => {
   const currentStatus = "status" in err
