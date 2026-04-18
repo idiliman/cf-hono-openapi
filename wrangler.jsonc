@@ -8,6 +8,11 @@
     "MY_VAR": "my-variable",
   },
   "env": {
+    "development": {
+      "vars": {
+        "API_HOST": "dev.example.com",
+      },
+    },
     "staging": {
       "vars": {
         "API_HOST": "staging.example.com",
