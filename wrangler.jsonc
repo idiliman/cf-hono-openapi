@@ -2,13 +2,23 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "api-test",
   "main": "src/index.ts",
-  "compatibility_date": "2026-04-18"
-  // "compatibility_flags": [
-  //   "nodejs_compat"
-  // ],
-  // "vars": {
-  //   "MY_VAR": "my-variable"
-  // },
+  "compatibility_date": "2026-04-18",
+  "compatibility_flags": ["nodejs_compat"],
+  "vars": {
+    "MY_VAR": "my-variable",
+  },
+  "env": {
+    "staging": {
+      "vars": {
+        "API_HOST": "staging.example.com",
+      },
+    },
+    "production": {
+      "vars": {
+        "API_HOST": "production.example.com",
+      },
+    },
+  },
   // "kv_namespaces": [
   //   {
   //     "binding": "MY_KV_NAMESPACE",
