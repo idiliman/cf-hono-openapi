@@ -9,7 +9,9 @@
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@middlewares/*": ["./middlewares/*"],
+      "@constants/*": ["./constants/*"]
     },
     "strict": true,
     "skipLibCheck": true
