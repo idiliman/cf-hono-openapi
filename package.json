@@ -1,5 +1,5 @@
 {
-  "name": "api-test",
+  "name": "cf-hono-openapi",
   "type": "module",
   "scripts": {
     "dev": "wrangler dev -e development",
