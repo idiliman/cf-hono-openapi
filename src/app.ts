@@ -1,4 +1,3 @@
-import type { RequestIdVariables } from "hono/request-id";
 import type { Logger } from "pino";
 import { OpenAPIHono } from "@hono/zod-openapi";
 import notFound from "@middlewares/not-found";
@@ -8,7 +7,9 @@ import { requestId } from "hono/request-id";
 
 const app = new OpenAPIHono<{
   Bindings: Env;
-  Variables: RequestIdVariables & { logger: Logger };
+  Variables: {
+    logger: Logger;
+  };
 }>();
 
 app.use(requestId());
@@ -26,6 +27,7 @@ app.use(async (c, next) => {
 });
 
 app.get("/", async (c) => {
+  c.var.logger.debug("debug!");
   return c.json({
     environment: c.env.ENVIRONMENT,
     MY_SECRET: process.env.MY_SECRET,
