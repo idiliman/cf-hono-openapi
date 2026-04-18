@@ -4,9 +4,10 @@ import { requestId } from "hono/request-id";
 import notFound from "@/middlewares/not-found";
 import onError from "@/middlewares/on-error";
 import { pinoLogger } from "@/middlewares/pino-logger";
+import defaultHook from "@/openapi/default-hook";
 
 export function createRouter() {
-  return new OpenAPIHono<AppBindings>();
+  return new OpenAPIHono<AppBindings>({ defaultHook });
 }
 
 export default function createApp() {

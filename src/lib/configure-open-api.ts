@@ -11,5 +11,8 @@ export default function configureOpenApi(app: AppOpenApi) {
     },
   });
 
-  app.get("/scalar", Scalar({ url: "/doc", theme: "elysiajs" }));
+  app.get("/scalar", Scalar({
+    url: "/doc",
+    theme: "elysiajs",
+  }));
 }

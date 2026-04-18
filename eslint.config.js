@@ -9,6 +9,7 @@ export default antfu({
   },
   rules: {
     "no-console": ["warn"],
+    "antfu/top-level-function": ["off"],
     "antfu/no-top-level-await": ["off"],
     "node/prefer-global/process": ["off"],
     "node/no-process-env": ["error"],
