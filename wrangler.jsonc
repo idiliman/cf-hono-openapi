@@ -4,50 +4,49 @@
   "main": "src/index.ts",
   "compatibility_date": "2026-04-18",
   "compatibility_flags": ["nodejs_compat"],
-  "vars": {
-    "MY_VAR": "my-variable",
-  },
   "env": {
     "development": {
       "vars": {
+        "ENVIRONMENT": "development",
         "API_HOST": "dev.example.com",
+      },
+      "secrets": {
+        "required": ["MY_SECRET"],
       },
     },
     "staging": {
       "vars": {
+        "ENVIRONMENT": "staging",
         "API_HOST": "staging.example.com",
+      },
+      "secrets": {
+        "required": ["MY_SECRET"],
       },
     },
     "production": {
       "vars": {
+        "ENVIRONMENT": "production",
         "API_HOST": "production.example.com",
+      },
+      "secrets": {
+        "required": ["MY_SECRET"],
       },
     },
   },
-  // "kv_namespaces": [
-  //   {
-  //     "binding": "MY_KV_NAMESPACE",
-  //     "id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
-  //   }
-  // ],
-  // "r2_buckets": [
-  //   {
-  //     "binding": "MY_BUCKET",
-  //     "bucket_name": "my-bucket"
-  //   }
-  // ],
-  // "d1_databases": [
-  //   {
-  //     "binding": "MY_DB",
-  //     "database_name": "my-database",
-  //     "database_id": ""
-  //   }
-  // ],
-  // "ai": {
-  //   "binding": "AI"
-  // },
-  // "observability": {
-  //   "enabled": true,
-  //   "head_sampling_rate": 1
-  // }
+
+  "observability": {
+    "enabled": false,
+    "head_sampling_rate": 1,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "persist": true,
+      "invocation_logs": true,
+    },
+    "traces": {
+      "enabled": false,
+      "persist": true,
+      "head_sampling_rate": 1,
+    },
+  },
 }
