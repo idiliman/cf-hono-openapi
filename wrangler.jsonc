@@ -8,30 +8,30 @@
     "development": {
       "vars": {
         "ENVIRONMENT": "development",
-        "API_HOST": "dev.example.com",
+        "API_HOST": "dev.example.com"
       },
       "secrets": {
-        "required": ["MY_SECRET"],
-      },
+        "required": ["MY_SECRET"]
+      }
     },
     "staging": {
       "vars": {
         "ENVIRONMENT": "staging",
-        "API_HOST": "staging.example.com",
+        "API_HOST": "staging.example.com"
       },
       "secrets": {
-        "required": ["MY_SECRET"],
-      },
+        "required": ["MY_SECRET"]
+      }
     },
     "production": {
       "vars": {
         "ENVIRONMENT": "production",
-        "API_HOST": "production.example.com",
+        "API_HOST": "production.example.com"
       },
       "secrets": {
-        "required": ["MY_SECRET"],
-      },
-    },
+        "required": ["MY_SECRET"]
+      }
+    }
   },
   "observability": {
     "enabled": false,
@@ -40,12 +40,12 @@
       "enabled": true,
       "head_sampling_rate": 1,
       "persist": true,
-      "invocation_logs": true,
+      "invocation_logs": true
     },
     "traces": {
       "enabled": false,
       "persist": true,
-      "head_sampling_rate": 1,
-    },
-  },
+      "head_sampling_rate": 1
+    }
+  }
 }
