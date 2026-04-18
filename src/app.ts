@@ -4,6 +4,7 @@ import notFound from "@middlewares/not-found";
 import onError from "@middlewares/on-error";
 import { pinoLogger } from "@middlewares/pino-logger";
 import { requestId } from "hono/request-id";
+import env from "./env";
 
 const app = new OpenAPIHono<{
   Bindings: Env;
@@ -29,9 +30,9 @@ app.use(async (c, next) => {
 app.get("/", async (c) => {
   c.var.logger.debug("debug!");
   return c.json({
-    environment: c.env.ENVIRONMENT,
-    MY_SECRET: process.env.MY_SECRET,
-    API_HOST: c.env.API_HOST,
+    environment: env.ENVIRONMENT,
+    MY_SECRET: env.MY_SECRET,
+    API_HOST: env.API_HOST,
   }, 200);
 });
 
