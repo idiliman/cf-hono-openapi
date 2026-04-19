@@ -1,11 +1,8 @@
-import { env as cloudflareEnv } from "cloudflare:workers";
 import { z } from "zod";
 
 const EnvSchema = z.object({
-  ENVIRONMENT: z.enum(["development", "staging", "production"]),
-  API_HOST: z.string(),
   MY_SECRET: z.string(),
-  LOG_LEVEL: z.enum(["fatal", "error", "warn", "info", "debug", "trace", "silent"]),
+  DATABASE_URL: z.string(),
 });
 
 export type env = z.infer<typeof EnvSchema>;
@@ -16,7 +13,7 @@ const {
   error,
 } = EnvSchema.safeParse(
 // eslint-disable-next-line node/no-process-env
-  process.env || cloudflareEnv,
+  process.env,
 );
 
 if (error) {

@@ -1,5 +1,2 @@
-interface ExampleWorkflowParmas {
-  dataToPassIn;
+interface Env extends Cloudflare.Env {
 }
-
-interface Env extends Cloudflare.Env { }

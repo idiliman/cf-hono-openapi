@@ -12,7 +12,7 @@
         "API_HOST": "dev.example.com"
       },
       "secrets": {
-        "required": ["MY_SECRET"]
+        "required": ["MY_SECRET", "DATABASE_URL"]
       }
     },
     "staging": {
@@ -21,7 +21,7 @@
         "API_HOST": "staging.example.com"
       },
       "secrets": {
-        "required": ["MY_SECRET"]
+        "required": ["MY_SECRET", "DATABASE_URL"]
       }
     },
     "production": {
@@ -30,7 +30,7 @@
         "API_HOST": "production.example.com"
       },
       "secrets": {
-        "required": ["MY_SECRET"]
+        "required": ["MY_SECRET", "DATABASE_URL"]
       }
     }
   },
