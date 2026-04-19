@@ -3,6 +3,7 @@ import { z } from "zod";
 const EnvSchema = z.object({
   MY_SECRET: z.string(),
   DATABASE_URL: z.string(),
+  LOG_LEVEL: z.enum(["debug", "info", "warn", "error", "silent"]),
 });
 
 export type env = z.infer<typeof EnvSchema>;

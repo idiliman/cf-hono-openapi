@@ -1,4 +1,5 @@
-import type { AppBindings } from "./types";
+import type { Schema } from "hono";
+import type { AppBindings, AppOpenApi } from "./types";
 import { OpenAPIHono } from "@hono/zod-openapi";
 import { requestId } from "hono/request-id";
 import notFound from "@/middlewares/not-found";
@@ -31,4 +32,8 @@ export default function createApp() {
   app.onError(onError);
 
   return app;
+}
+
+export function createTestApp<S extends Schema>(router: AppOpenApi<S>) {
+  return createApp().route("/", router);
 }

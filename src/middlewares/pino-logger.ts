@@ -1,5 +1,5 @@
-import { env } from "cloudflare:workers";
 import pino from "pino";
+import env from "@/env";
 
 export function pinoLogger() {
   return pino({

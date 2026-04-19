@@ -5,6 +5,7 @@ import * as httpStatusCodes from "@/constants/http-status-codes";
 import * as httpStatusPhrases from "@/constants/http-status-phrases";
 import db from "@/db";
 import { tasks } from "@/db/schema";
+import { ZOD_ERROR_CODES, ZOD_ERROR_MESSAGES } from "@/lib/constants";
 
 export const list: AppRouteHandler<ListRoute> = async (c) => {
   const result = await db.query.tasks.findMany();
@@ -31,6 +32,26 @@ export const getOne: AppRouteHandler<GetOneRoute> = async (c) => {
 export const patch: AppRouteHandler<PatchRoute> = async (c) => {
   const { id } = c.req.valid("param");
   const updates = c.req.valid("json");
+
+  if (Object.keys(updates).length === 0) {
+    return c.json(
+      {
+        success: false,
+        error: {
+          issues: [
+            {
+              code: ZOD_ERROR_CODES.INVALID_UPDATES,
+              path: [],
+              message: ZOD_ERROR_MESSAGES.NO_UPDATES,
+            },
+          ],
+          name: "ZodError",
+        },
+      },
+      httpStatusCodes.UNPROCESSABLE_ENTITY,
+    );
+  }
+
   const [result] = await db.update(tasks).set(updates).where(eq(tasks.id, id)).returning();
 
   if (!result) {

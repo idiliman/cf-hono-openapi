@@ -64,10 +64,15 @@ export const patch = createRoute({
   responses: {
     [httpStatusCodes.OK]: jsonContent(patchTaskSchema, "The created task"),
     [httpStatusCodes.NOT_FOUND]: jsonContent(notFoundSchema, httpStatusPhrases.NOT_FOUND),
-    [httpStatusCodes.UNPROCESSABLE_ENTITY]: jsonContentOneOf([
-      createErrorSchema(IdParamsSchema),
-      createErrorSchema(insertTaskSchema),
-    ], "The validation error(s)"),
+    [httpStatusCodes.UNPROCESSABLE_ENTITY]: jsonContent(
+      createErrorSchema(patchTaskSchema)
+        .or(createErrorSchema(IdParamsSchema)),
+      "The validation error(s)",
+    ),
+    // [httpStatusCodes.UNPROCESSABLE_ENTITY]: jsonContentOneOf([
+    //   createErrorSchema(IdParamsSchema),
+    //   createErrorSchema(patchTaskSchema),
+    // ], "The validation error(s)"),
   },
 });
 
